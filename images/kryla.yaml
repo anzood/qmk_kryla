@@ -1,0 +1,310 @@
+layers:
+  DEFAULT:
+  - NUBS
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - ''''
+  - \
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - ;
+  - '['
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - t: '`'
+    h: ⇧
+  - t: ⌫
+    h: NUMBERS
+  - t: ⇥
+    h: ⇧
+  - t: Esc
+    h: ⌘
+  - t: ↵
+    h: SYMBOLS
+  - t: ␣
+    h: NAV
+  - t: ⌃
+    s: sticky
+    h: Hyper
+  - R⌥
+  SYMBOLS:
+  - ⌃
+  - '@'
+  - +
+  - '['
+  - ']'
+  - ^
+  - $
+  - ''
+  - ''
+  - ''
+  - ''
+  - R⌃
+  - ⌥
+  - '-'
+  - '='
+  - (
+  - )
+  - '*'
+  - '%'
+  - '!'
+  - ''
+  - ''
+  - R⌥
+  - ']'
+  - '&'
+  - '#'
+  - '{'
+  - '}'
+  - _
+  - NUHS
+  - ⌘-
+  - ⌘0
+  - ⌘=
+  - ''
+  - ⌘
+  - &id001
+    t: ▽
+    type: trans
+  - ⇧
+  - Esc
+  - type: held
+  - *id001
+  - *id001
+  - R⌘
+  NAV:
+  - t: '3'
+    s: Hyper
+  - 🌐
+  - PgUp
+  - ⌃⌘V
+  - ⌘←
+  - t: \
+    s: Hyper
+  - t: \
+    s: Hyper
+  - F1
+  - F2
+  - ⇧⌘A
+  - t: ''''
+    s: Hyper
+  - t: '2'
+    s: Hyper
+  - t: '4'
+    s: Hyper
+  - Ins
+  - ←
+  - ↑
+  - →
+  - ⌘␣
+  - t: ⇧⌘
+    s: sticky
+  - t: R⌘
+    s: sticky
+    h: hold
+  - t: ⌥
+    s: sticky
+    h: hold
+  - t: R⇧
+    s: sticky
+    h: hold
+  - t: R⌃
+    s: sticky
+    h: hold
+  - t: '1'
+    s: Hyper
+  - ⌦
+  - PgDn
+  - ↓
+  - ⌘→
+  - Esc
+  - ''
+  - ⇧⌘[
+  - t: ⌥
+    s: sticky
+    h: hold
+  - ⇧⌘]
+  - ⌘␣
+  - ''
+  - ⌫
+  - ⇥
+  - ↵
+  - *id001
+  - type: held
+  - *id001
+  - ''
+  NUMBERS:
+  - ''
+  - ''
+  - ⌃⇧⇥
+  - ⌃⌘V
+  - ⌃⇥
+  - ''
+  - /
+  - '7'
+  - '8'
+  - '9'
+  - '-'
+  - ''
+  - ''
+  - t: ⌃
+    s: sticky
+    h: hold
+  - t: ⇧
+    s: sticky
+    h: hold
+  - t: ⌥
+    s: sticky
+    h: hold
+  - t: ⌘
+    s: sticky
+    h: hold
+  - Home
+  - '*'
+  - '4'
+  - '5'
+  - '6'
+  - +
+  - ''
+  - ⌘␣
+  - t: ⌘⇧⇥
+    s: apps
+  - t: ⌥⇥
+    s: windows
+  - t: ⌘⇥
+    s: apps
+  - End
+  - .
+  - '1'
+  - '2'
+  - '3'
+  - .
+  - ''
+  - type: held
+  - *id001
+  - *id001
+  - ↵
+  - '0'
+  - ','
+  - ''
+  FN KEYS:
+  - ''
+  - F1
+  - F2
+  - F3
+  - F4
+  - ''
+  - ''
+  - Pause
+  - ScrLk
+  - NumLk
+  - Caps
+  - ''
+  - ''
+  - F5
+  - F6
+  - F7
+  - F8
+  - ''
+  - 🌐
+  - t: R⌘
+    s: sticky
+    h: hold
+  - t: ⌥
+    s: sticky
+    h: hold
+  - t: R⇧
+    s: sticky
+    h: hold
+  - t: R⌃
+    s: sticky
+    h: hold
+  - ''
+  - F9
+  - F10
+  - F11
+  - F12
+  - ''
+  - ''
+  - Pause
+  - t: ⌥
+    s: sticky
+    h: hold
+  - NumLk
+  - Caps
+  - ''
+  - type: held
+  - ⇥
+  - Esc
+  - type: held
+  - *id001
+  - *id001
+  - ''
+  ADJUST:
+  - ''
+  - Mute
+  - ''
+  - ''
+  - ''
+  - Vol+
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Stop
+  - Play
+  - Prev
+  - Next
+  - Vol−
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - &id002
+    t: Boot
+    s: flash
+  - *id001
+  - *id001
+  - *id001
+  - type: held
+  - type: held
+  - *id001
+  - *id002

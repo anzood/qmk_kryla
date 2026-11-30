@@ -1,0 +1,5 @@
+# keymap-drawer settings for tools/draw_keymap.py
+draw_config:
+  footer_text: "Kryla rev1 · QMK · sticky: tap = one-shot mod · hold: mod while held"
+  shrink_wide_legends: 5
+  append_colon_to_layer_header: false
