@@ -270,4 +270,4 @@ path.combo {
 </g>
 </g>
 </g>
-<text x="1050.0" y="424.0" class="footer">Kryla rev1 · QMK · sticky: tap = one-shot mod · hold: mod while held</text></svg>
+<text x="1050.0" y="424.0" class="footer">Kryla rev1 · QMK · sticky: released alone = one-shot mod · hold: mod for other keys</text></svg>

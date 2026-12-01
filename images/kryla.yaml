@@ -35,7 +35,7 @@ layers:
   - .
   - /
   - t: '`'
-    h: ⇧
+    h: ⌥
   - t: ⌫
     h: NUMBERS
   - t: ⇥
@@ -49,7 +49,8 @@ layers:
   - t: ⌃
     s: sticky
     h: Hyper
-  - R⌥
+  - t: ⌦
+    h: FN KEYS
   SYMBOLS:
   - ⌃
   - '@'
@@ -122,6 +123,7 @@ layers:
   - ⌘␣
   - t: ⇧⌘
     s: sticky
+    h: hold
   - t: R⌘
     s: sticky
     h: hold
@@ -159,9 +161,11 @@ layers:
   NUMBERS:
   - ''
   - ''
-  - ⌃⇧⇥
+  - t: ⌃⇧⇥
+    s: tabs
   - ⌃⌘V
-  - ⌃⇥
+  - t: ⌃⇥
+    s: tabs
   - ''
   - /
   - '7'
@@ -256,13 +260,13 @@ layers:
   - NumLk
   - Caps
   - ''
-  - type: held
+  - ⌫
   - ⇥
   - Esc
+  - *id001
+  - *id001
+  - *id001
   - type: held
-  - *id001
-  - *id001
-  - ''
   ADJUST:
   - ''
   - Mute

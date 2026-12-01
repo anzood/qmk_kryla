@@ -208,6 +208,7 @@ path.combo {
 <g transform="translate(698, 120)" class="key keypos-18">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">⇧⌘</text>
+<text x="0" y="24" class="key hold">hold</text>
 <text x="0" y="-24" class="key shifted"><tspan style="font-size: 83%">sticky</tspan></text>
 </g>
 <g transform="translate(754, 111)" class="key keypos-19">
@@ -311,4 +312,4 @@ path.combo {
 </g>
 </g>
 </g>
-<text x="1050.0" y="424.0" class="footer">Kryla rev1 · QMK · sticky: tap = one-shot mod · hold: mod while held</text></svg>
+<text x="1050.0" y="424.0" class="footer">Kryla rev1 · QMK · sticky: released alone = one-shot mod · hold: mod for other keys</text></svg>

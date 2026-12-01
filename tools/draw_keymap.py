@@ -36,7 +36,7 @@ REACHED_BY = {
     "SYM": ["SYM"],
     "NAV": ["NAV"],
     "NUM": ["NUM"],
-    "FN": ["NUM", "SYM"],
+    "FN": ["FN"],
     "ADJ": ["SYM", "NAV"],
 }
 
@@ -76,6 +76,8 @@ CUSTOM = {
     "APP_NEXT": {"t": "⌘⇥", "s": "apps"},
     "APP_PREV": {"t": "⌘⇧⇥", "s": "apps"},
     "WIN_NEXT": {"t": "⌥⇥", "s": "windows"},
+    "TAB_NEXT": {"t": "⌃⇥", "s": "tabs"},
+    "TAB_PREV": {"t": "⌃⇧⇥", "s": "tabs"},
     "HYP": {"t": "⌃", "s": "sticky", "h": "Hyper"},
 }
 
