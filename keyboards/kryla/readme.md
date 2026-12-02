@@ -34,6 +34,14 @@ double press of RST waits.
 The WS2812 is not connected at the factory: solder the "RGB" jumper (R68)
 next to it.
 
+## Screen
+
+The OLED shows the layer (icon and name), the modifiers as Mac tiles
+⌃ ⌥ ⇧ ⌘ (filled while held, underlined while sticky) and Caps Lock (`A`)
+and Num Lock (`1`) badges in the corner. Pictures live in
+`tools/oled_screen.py`; `python3 tools/oled_screen.py header` regenerates
+`oled_assets.h`.
+
 ## Bootloader
 
 - Double press RST on the YD-RP2040 (or hold BOOT while plugging in).

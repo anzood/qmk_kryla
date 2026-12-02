@@ -259,39 +259,34 @@ bool shutdown_user(bool jump_to_bootloader) {
 }
 
 #ifdef OLED_ENABLE
-static const char *layer_name(void) {
-    switch (get_highest_layer(layer_state)) {
-        case SYM: return "SYMBOLS";
-        case NAV: return "NAV";
-        case NUM: return "NUMBERS";
-        case FN:  return "FN KEYS";
-        case ADJ: return "ADJUST";
-        default:  return "DEFAULT";
-    }
+#    include <string.h>
+#    include "screen.h"
+
+// 8-bit QMK mods (left and right) -> screen mask: 1 ctrl, 2 alt, 4 shift, 8 gui
+static uint8_t screen_mods(uint8_t mods) {
+    return ((mods & MOD_MASK_CTRL) ? 1 : 0) | ((mods & MOD_MASK_ALT) ? 2 : 0) | ((mods & MOD_MASK_SHIFT) ? 4 : 0) | ((mods & MOD_MASK_GUI) ? 8 : 0);
 }
 
 bool oled_task_user(void) {
-    oled_write_ln_P(PSTR("Kryla rev1"), false);
-    oled_write_ln_P(PSTR(""), false);
+    static screen_state_t shown;
+    static bool           drawn = false;
+    static uint8_t        buf[SCREEN_BUF_SIZE];
 
-    oled_write_P(PSTR("Layer: "), false);
-    oled_write_ln(layer_name(), false);
+    led_t          leds = host_keyboard_led_state();
+    screen_state_t now  = {
+        .layer  = get_highest_layer(layer_state),
+        .held   = screen_mods(get_mods() | switcher_mod),
+        .sticky = screen_mods(get_oneshot_mods()),
+        .caps   = leds.caps_lock,
+        .num    = leds.num_lock,
+    };
+    if (drawn && memcmp(&now, &shown, sizeof now) == 0) return false;
 
-    uint8_t mods = get_mods() | get_oneshot_mods() | switcher_mod;
-    oled_write_P(PSTR("Mods:  "), false);
-    oled_write_P(PSTR("CTL"), mods & MOD_MASK_CTRL);
-    oled_write_P(PSTR(" "), false);
-    oled_write_P(PSTR("SFT"), mods & MOD_MASK_SHIFT);
-    oled_write_P(PSTR(" "), false);
-    oled_write_P(PSTR("OPT"), mods & MOD_MASK_ALT);
-    oled_write_P(PSTR(" "), false);
-    oled_write_ln_P(PSTR("CMD"), mods & MOD_MASK_GUI);
-
-    led_t leds = host_keyboard_led_state();
-    oled_write_P(PSTR("Locks: "), false);
-    oled_write_P(PSTR("CAPS"), leds.caps_lock);
-    oled_write_P(PSTR(" "), false);
-    oled_write_ln_P(PSTR("NUM"), leds.num_lock);
+    screen_render(&now, buf);
+    oled_set_cursor(0, 0);
+    oled_write_raw((const char *)buf, SCREEN_BUF_SIZE);
+    shown = now;
+    drawn = true;
     return false;
 }
 #endif
