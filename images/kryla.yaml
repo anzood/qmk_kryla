@@ -49,7 +49,7 @@ layers:
   - t: ⌃
     s: sticky
     h: Hyper
-  - t: ⌦
+  - t: ⌘⇧␣
     h: FN KEYS
   SYMBOLS:
   - ⌃

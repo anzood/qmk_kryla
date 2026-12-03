@@ -79,6 +79,7 @@ CUSTOM = {
     "TAB_NEXT": {"t": "⌃⇥", "s": "tabs"},
     "TAB_PREV": {"t": "⌃⇧⇥", "s": "tabs"},
     "HYP": {"t": "⌃", "s": "sticky", "h": "Hyper"},
+    "FNK": {"t": "⌘⇧␣", "h": "FN KEYS"},
 }
 
 
@@ -169,9 +170,11 @@ def main():
     raw = parse_layers(src)
     names = {k: TITLES.get(k, k) for k in raw}
 
+    # #define NAME LT(...) in the keymap, e.g. FNK
+    macros = dict(re.findall(r"^#define (\w+) (LT\(.*\))$", src, re.M))
     activator = {}  # layer -> key index of its LT key
     for i, tok in enumerate(raw["DEF"]):
-        fn, args = call(tok)
+        fn, args = call(macros.get(tok, tok))
         if fn == "LT":
             activator[args[0]] = i
 

@@ -29,6 +29,11 @@ enum custom_keycodes {
 // Same layout as LCTL(kc) etc. Do not OR in QK_MODS: it equals QK_LCTL.
 #define SMOD(mod) ((((mod) & 0x1F) << 8) | KC_F23)
 
+// Right thumb: hold = FN layer, tap = Cmd+Shift+Space. LT takes only a
+// basic tap keycode, so F22 is a placeholder, process_record_user sends
+// the chord.
+#define FNK LT(FN, KC_F22)
+
 #define HY(kc) HYPR(kc)
 
 // clang-format off
@@ -43,7 +48,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_BSLS, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,         KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_LBRC,
                  KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,         KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,
         LALT_T(KC_GRV), LT(NUM, KC_BSPC), LSFT_T(KC_TAB), LGUI_T(KC_ESC),
-                                                        LT(SYM, KC_ENT), LT(NAV, KC_SPC), HYP, LT(FN, KC_DEL)
+                                                        LT(SYM, KC_ENT), LT(NAV, KC_SPC), HYP, FNK
     ),
 
     [SYM] = LAYOUT(
@@ -185,6 +190,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case HYP:
             if (record->tap.count) {
                 if (pressed) add_oneshot_mods(MOD_BIT(KC_LCTL));
+                return false;
+            }
+            break;
+        case FNK:
+            if (record->tap.count) {
+                if (pressed) tap_code16(SGUI(KC_SPC));
                 return false;
             }
             break;
